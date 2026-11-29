@@ -21,9 +21,11 @@ interface StrapiErroPayload {
 }
 
 function normalizarPapel(usuario: Usuario | null): Papel | null {
-  const bruto = usuario?.role?.type || usuario?.role?.name;
-  if (!bruto) return null;
-  return bruto.trim().toLowerCase() === "vaqueiro" ? "vaqueiro" : "produtor";
+  const nome = usuario?.role?.name?.trim().toLowerCase() ?? "";
+  const tipo = usuario?.role?.type?.trim().toLowerCase() ?? "";
+  if (!nome && !tipo) return null;
+  if (nome === "vaqueiro" || tipo === "vaqueiro") return "vaqueiro";
+  return "produtor";
 }
 
 async function sincronizarUsuarioComPapel(
