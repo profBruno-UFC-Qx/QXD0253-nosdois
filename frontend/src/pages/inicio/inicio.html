@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Início | Fazenda Digital</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="menu" id="menu"></aside>
+
+      <main class="conteudo">
+        <header class="conteudo-topo">
+          <div>
+            <h1 id="saudacao">Olá!</h1>
+            <p class="texto-suave">Resumo da sua fazenda hoje.</p>
+          </div>
+          <span class="selo-papel" id="papel"></span>
+        </header>
+
+        <section class="resumo">
+          <div class="card resumo-item">
+            <span class="resumo-rotulo">Animais ativos</span>
+            <strong class="resumo-valor" id="total-animais">–</strong>
+          </div>
+          <div class="card resumo-item">
+            <span class="resumo-rotulo">Leite de hoje</span>
+            <strong class="resumo-valor" id="leite-hoje">–</strong>
+          </div>
+          <div class="card resumo-item">
+            <span class="resumo-rotulo">Lançamentos de hoje</span>
+            <strong class="resumo-valor" id="lancamentos-hoje">–</strong>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cartao-topo">
+            <h2>Últimos lançamentos</h2>
+            <a class="btn" href="/src/pages/producao/producao.html"
+              >Registrar leite</a
+            >
+          </div>
+
+          <p class="erro" id="erro" hidden></p>
+
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Animal</th>
+                <th>Litros</th>
+              </tr>
+            </thead>
+            <tbody id="ultimos"></tbody>
+          </table>
+
+          <p class="texto-suave" id="vazio" hidden>Nenhum lançamento ainda.</p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./inicio.ts"></script>
+  </body>
+</html>

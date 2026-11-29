@@ -47,3 +47,15 @@ export interface AuthResposta {
   jwt: string;
   user: Usuario;
 }
+
+export interface RespostaLista<T> {
+  data: T[];
+  meta: {
+    pagination: {
+      page: number;
+      pageSize: number;
+      pageCount: number;
+      total: number;
+    };
+  };
+}
