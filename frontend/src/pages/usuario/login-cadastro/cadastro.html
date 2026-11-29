@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cadastrar Produtor - Fazenda Digital</title>
+    <title>Criar Conta - Fazenda Digital</title>
     <link rel="stylesheet" href="../../../styles/global.css" />
     <link rel="stylesheet" href="./login-cadastro.css" />
   </head>
@@ -14,10 +14,29 @@
         <div class="brand-header">
           <a href="../../../index.html" class="brand-logo">
             <div class="logo-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 17c3-3 7-3 10 0 3-3 7-3 8 0" stroke="#ffffff" stroke-linecap="round" />
-                <path d="M3 13c3-3 7-3 10 0 3-3 7-3 8 0" stroke="#e1f2e8" stroke-linecap="round" />
-                <path d="M7 8a4 4 0 0 1 8 0" stroke="#c3e5d2" stroke-linecap="round" />
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M3 17c3-3 7-3 10 0 3-3 7-3 8 0"
+                  stroke="#ffffff"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M3 13c3-3 7-3 10 0 3-3 7-3 8 0"
+                  stroke="#e1f2e8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M7 8a4 4 0 0 1 8 0"
+                  stroke="#c3e5d2"
+                  stroke-linecap="round"
+                />
               </svg>
             </div>
             <div class="brand-titles">
@@ -28,9 +47,12 @@
         </div>
 
         <div class="brand-content">
-          <h2 class="brand-headline">Comece a gerenciar seu rebanho hoje mesmo</h2>
+          <h2 class="brand-headline">
+            Comece a gerenciar seu rebanho hoje mesmo
+          </h2>
           <p class="brand-description">
-            Crie sua conta em poucos instantes e tenha visão clara da ordenha diária e do rebanho em um só lugar.
+            Crie sua conta em poucos instantes e tenha visão clara da ordenha
+            diária e do rebanho em um só lugar.
           </p>
         </div>
 
@@ -42,18 +64,97 @@
       <main class="auth-form-panel">
         <div class="auth-card">
           <div class="form-header">
-            <h2>Criar Conta de Produtor</h2>
-            <p>Preencha os campos abaixo para cadastrar sua conta.</p>
+            <h2 id="titulo-cadastro">Criar Conta de Produtor</h2>
+            <p id="subtitulo-cadastro">
+              Preencha os campos abaixo para cadastrar sua conta.
+            </p>
           </div>
 
           <div id="alerta-feedback" class="alert-box hidden" role="alert"></div>
 
           <form id="form-cadastro" class="auth-form" novalidate>
             <div class="form-group">
+              <label for="campo-tipo-perfil">Tipo de Conta *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                <select
+                  id="campo-tipo-perfil"
+                  name="tipoPerfil"
+                  required
+                  style="
+                    width: 100%;
+                    padding-left: 2.5rem;
+                    height: 2.75rem;
+                    border: 1px solid var(--border-color, #d1d5db);
+                    border-radius: 0.5rem;
+                    background-color: transparent;
+                    font: inherit;
+                    color: inherit;
+                  "
+                >
+                  <option value="produtor" selected>
+                    Produtor (Dono da Fazenda)
+                  </option>
+                  <option value="vaqueiro">Vaqueiro (Colaborador)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="grupo-email-produtor" class="form-group hidden">
+              <label for="campo-email-produtor"
+                >E-mail do Produtor Responsável *</label
+              >
+              <div class="input-wrapper">
+                <span class="input-icon">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="8.5" cy="7" r="4" />
+                    <polyline points="17 11 19 13 23 9" />
+                  </svg>
+                </span>
+                <input
+                  type="email"
+                  id="campo-email-produtor"
+                  name="emailProdutor"
+                  placeholder="Ex: dono@fazenda.com"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
               <label for="campo-usuario">Nome de Usuário *</label>
               <div class="input-wrapper">
                 <span class="input-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                     <circle cx="12" cy="7" r="4" />
                   </svg>
@@ -70,11 +171,20 @@
             </div>
 
             <div class="form-group">
-              <label for="campo-email">E-mail *</label>
+              <label for="campo-email">Seu E-mail *</label>
               <div class="input-wrapper">
                 <span class="input-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </span>
@@ -93,7 +203,14 @@
               <label for="campo-senha">Senha *</label>
               <div class="input-wrapper">
                 <span class="input-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
@@ -114,7 +231,15 @@
                   title="Mostrar ou ocultar senha"
                   aria-label="Mostrar ou ocultar senha"
                 >
-                  <svg id="icone-olho" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    id="icone-olho"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
@@ -126,7 +251,14 @@
               <label for="campo-confirmar-senha">Confirmar Senha *</label>
               <div class="input-wrapper">
                 <span class="input-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
@@ -144,8 +276,15 @@
             </div>
 
             <button type="submit" id="btn-submit" class="btn-primary">
-              <span>Criar Conta de Produtor</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span id="texto-btn-submit">Criar Conta de Produtor</span>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
