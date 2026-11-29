@@ -87,7 +87,7 @@ formCadastro?.addEventListener('submit', async (e) => {
     exibirAlerta('Conta criada com sucesso! Redirecionando...', 'sucesso');
 
     setTimeout(() => {
-      window.location.href = ROTAS.animais;
+      window.location.href = ROTAS.painel;
     }, 800);
   } catch (error: unknown) {
     console.error('Erro de cadastro:', error);

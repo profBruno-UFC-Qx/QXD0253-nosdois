@@ -1,13 +1,14 @@
-import { authService } from './authService';
-import type { Papel } from '../types';
+import { authService } from "./authService";
+import type { Papel } from "../types";
 
 export const ROTAS = {
-  inicio: '/index.html',
-  login: '/src/pages/usuario/login-cadastro/login.html',
-  cadastro: '/src/pages/usuario/login-cadastro/cadastro.html',
-  animais: '/src/pages/animais/animais.html',
-  producao: '/src/pages/producao/producao.html',
-  historico: '/src/pages/historico/historico.html',
+  inicio: "/index.html",
+  login: "/src/pages/usuario/login-cadastro/login.html",
+  cadastro: "/src/pages/usuario/login-cadastro/cadastro.html",
+  painel: "/src/pages/inicio/inicio.html",
+  animais: "/src/pages/animais/animais.html",
+  producao: "/src/pages/producao/producao.html",
+  historico: "/src/pages/historico/historico.html",
 } as const;
 
 export function obterPapel(): Papel | null {
@@ -22,18 +23,18 @@ export function temPapel(...papeisPermitidos: Papel[]): boolean {
 }
 
 export function ehProdutor(): boolean {
-  return temPapel('produtor');
+  return temPapel("produtor");
 }
 
 export function ehVaqueiro(): boolean {
-  return temPapel('vaqueiro');
+  return temPapel("vaqueiro");
 }
 
 export function aplicarPermissoesPorPapel(raiz: ParentNode = document): void {
-  raiz.querySelectorAll<HTMLElement>('[data-papel]').forEach((elemento) => {
-    const atributo = elemento.dataset.papel ?? '';
+  raiz.querySelectorAll<HTMLElement>("[data-papel]").forEach((elemento) => {
+    const atributo = elemento.dataset.papel ?? "";
     const papeis = atributo
-      .split(',')
+      .split(",")
       .map((item) => item.trim().toLowerCase())
       .filter(Boolean);
 
@@ -42,14 +43,17 @@ export function aplicarPermissoesPorPapel(raiz: ParentNode = document): void {
   });
 }
 
-
 export function exigirAutenticacao(papeisPermitidos?: Papel[]): boolean {
   if (!authService.estaAutenticado()) {
     window.location.replace(ROTAS.login);
     return false;
   }
 
-  if (papeisPermitidos && papeisPermitidos.length > 0 && !temPapel(...papeisPermitidos)) {
+  if (
+    papeisPermitidos &&
+    papeisPermitidos.length > 0 &&
+    !temPapel(...papeisPermitidos)
+  ) {
     window.location.replace(ROTAS.animais);
     return false;
   }
@@ -58,11 +62,12 @@ export function exigirAutenticacao(papeisPermitidos?: Papel[]): boolean {
   return true;
 }
 
-export function redirecionarSeAutenticado(destino: string = ROTAS.animais): boolean {
+export function redirecionarSeAutenticado(
+  destino: string = ROTAS.animais,
+): boolean {
   if (authService.estaAutenticado()) {
     window.location.replace(destino);
     return true;
   }
   return false;
 }
-
