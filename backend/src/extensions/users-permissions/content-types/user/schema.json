@@ -78,6 +78,11 @@
       "relation": "oneToMany",
       "target": "api::registro-producao.registro-producao",
       "mappedBy": "produtor"
+    },
+    "produtor": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
     }
   }
 }
