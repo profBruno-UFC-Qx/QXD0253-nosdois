@@ -12,6 +12,9 @@ export default defineConfig({
         cadastro: fileURLToPath(
           new URL('./src/pages/usuario/login-cadastro/cadastro.html', import.meta.url),
         ),
+        inicio: fileURLToPath(
+          new URL('./src/pages/inicio/inicio.html', import.meta.url),
+        ),
         animais: fileURLToPath(
           new URL('./src/pages/animais/animais.html', import.meta.url),
         ),
