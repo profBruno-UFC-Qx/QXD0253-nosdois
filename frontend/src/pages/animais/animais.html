@@ -3,12 +3,256 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Animais - Fazenda Digital</title>
-    <link rel="stylesheet" href="../../styles/global.css" />
+    <title>Rebanho | Fazenda Digital</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
     <link rel="stylesheet" href="./animais.css" />
   </head>
   <body>
-    <main id="app" class="container"></main>
+    <div class="app">
+      <aside class="menu" id="menu"></aside>
+
+      <main class="conteudo">
+        <header class="conteudo-topo">
+          <div>
+            <h1>Rebanho</h1>
+            <p class="texto-suave">Gerencie os animais da sua propriedade.</p>
+          </div>
+          <span class="selo-papel" id="papel"></span>
+        </header>
+
+        <p class="erro" id="erro" hidden></p>
+        <p class="sucesso" id="sucesso" hidden></p>
+
+        <section class="card">
+          <div class="barra-ferramentas">
+            <div class="busca-wrapper">
+              <span class="busca-icone" aria-hidden="true">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                id="busca"
+                placeholder="Buscar por nome ou brinco..."
+                aria-label="Buscar por nome ou brinco"
+              />
+            </div>
+
+            <button
+              type="button"
+              class="btn"
+              id="btn-novo-animal"
+              data-papel="produtor"
+            >
+              + Cadastrar animal
+            </button>
+          </div>
+
+          <div class="cartao-topo">
+            <h2>Animais ativos</h2>
+            <span class="texto-suave" id="resumo-lista"></span>
+          </div>
+
+          <div class="tabela-wrapper">
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Brinco</th>
+                  <th>Categoria</th>
+                  <th>Sexo</th>
+                  <th>Nascimento</th>
+                  <th class="coluna-acoes" data-papel="produtor">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-animais"></tbody>
+            </table>
+          </div>
+
+          <p class="texto-suave estado-vazio" id="vazio" hidden>
+            Nenhum animal ativo cadastrado até o momento.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <dialog
+      class="modal modal-amplo"
+      id="modal-animal"
+      aria-labelledby="modal-animal-titulo"
+    >
+      <div class="modal-corpo">
+        <div class="modal-cabecalho">
+          <div>
+            <h2 id="modal-animal-titulo">Cadastrar animal</h2>
+            <p class="modal-subtitulo" id="modal-animal-subtitulo">
+              Preencha com os dados do novo animal.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn-fechar"
+            id="modal-animal-fechar"
+            aria-label="Fechar janela"
+          >
+            &times;
+          </button>
+        </div>
+
+        <p class="obrigatorio-aviso">*Campos de preenchimento obrigatório</p>
+        <p class="erro" id="erro-modal-animal" hidden></p>
+
+        <form class="form-modal" id="form-animal" novalidate>
+          <div class="campo">
+            <label for="animal-nome">Nome *</label>
+            <input
+              type="text"
+              id="animal-nome"
+              name="nome"
+              placeholder="Digite o nome do animal"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="animal-brinco">Brinco</label>
+            <input
+              type="text"
+              id="animal-brinco"
+              name="brinco"
+              placeholder="Digite o número do brinco"
+            />
+          </div>
+
+          <div class="form-grid-dois">
+            <div class="campo">
+              <label for="animal-categoria">Categoria *</label>
+              <select id="animal-categoria" name="categoria" required>
+                <option value="">Selecione a categoria</option>
+                <option value="vaca">Vaca</option>
+                <option value="bezerro">Bezerro</option>
+                <option value="novilho">Novilho</option>
+                <option value="garrote">Garrote</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="animal-sexo">Sexo *</label>
+              <select id="animal-sexo" name="sexo" required>
+                <option value="">Selecione o sexo</option>
+                <option value="femea">Fêmea</option>
+                <option value="macho">Macho</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="animal-nascimento">Data de nascimento *</label>
+            <input
+              type="date"
+              id="animal-nascimento"
+              name="dataNascimento"
+              required
+            />
+          </div>
+
+          <div class="modal-acoes">
+            <button
+              type="button"
+              class="btn btn-contorno"
+              id="modal-animal-cancelar"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn" id="modal-animal-salvar">
+              Cadastrar
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog
+      class="modal modal-amplo"
+      id="modal-inativar"
+      aria-labelledby="modal-inativar-titulo"
+    >
+      <div class="modal-corpo">
+        <div class="modal-cabecalho">
+          <div class="titulo-com-icone">
+            <span class="icone-alerta" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </span>
+            <h2 id="modal-inativar-titulo">Inativar animal</h2>
+          </div>
+          <button
+            type="button"
+            class="btn-fechar"
+            id="modal-inativar-fechar"
+            aria-label="Fechar janela"
+          >
+            &times;
+          </button>
+        </div>
+
+        <p id="modal-inativar-texto"></p>
+        <p class="obrigatorio-aviso">*Campos de preenchimento obrigatório</p>
+        <p class="erro" id="erro-modal-inativar" hidden></p>
+
+        <form class="form-modal" id="form-inativar" novalidate>
+          <div class="campo">
+            <label for="motivo-inativacao">Motivo da inativação *</label>
+            <select id="motivo-inativacao" name="motivoInativacao" required>
+              <option value="">Selecione o motivo</option>
+              <option value="venda">Venda</option>
+              <option value="morte">Morte</option>
+              <option value="descarte">Descarte</option>
+            </select>
+          </div>
+
+          <div class="modal-acoes">
+            <button
+              type="button"
+              class="btn btn-contorno"
+              id="modal-inativar-cancelar"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn btn-perigo"
+              id="modal-inativar-confirmar"
+            >
+              Inativar
+            </button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
     <script type="module" src="./animais.ts"></script>
   </body>
 </html>

@@ -1,13 +1,27 @@
+export type CategoriaAnimal = "vaca" | "bezerro" | "garrote" | "novilho";
+export type SexoAnimal = "femea" | "macho";
+export type MotivoInativacao = "venda" | "morte" | "descarte";
+
 export interface Animal {
   id: number;
   documentId: string;
   nome: string;
   brinco: string | null;
-  categoria: "vaca" | "bezerro" | "garrote" | "novilho" | null;
-  sexo: "femea" | "macho" | null;
+  categoria: CategoriaAnimal | null;
+  sexo: SexoAnimal | null;
   dataNascimento: string | null;
   ativo: boolean;
-  motivoInativacao: "venda" | "morte" | "descarte" | null;
+  motivoInativacao: MotivoInativacao | null;
+}
+
+export interface AnimalPayload {
+  nome: string;
+  brinco: string | null;
+  categoria: CategoriaAnimal;
+  sexo: SexoAnimal;
+  dataNascimento: string;
+  ativo?: boolean;
+  motivoInativacao?: MotivoInativacao | null;
 }
 
 export interface RegistroProducao {
