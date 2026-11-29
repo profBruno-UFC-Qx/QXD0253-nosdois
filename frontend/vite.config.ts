@@ -21,9 +21,6 @@ export default defineConfig({
         producao: fileURLToPath(
           new URL('./src/pages/producao/producao.html', import.meta.url),
         ),
-        historico: fileURLToPath(
-          new URL('./src/pages/historico/historico.html', import.meta.url),
-        ),
       },
     },
   },

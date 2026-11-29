@@ -159,9 +159,13 @@
           <div class="campo">
             <label for="animal-nascimento">Data de nascimento *</label>
             <input
-              type="date"
+              type="text"
               id="animal-nascimento"
               name="dataNascimento"
+              inputmode="numeric"
+              maxlength="10"
+              placeholder="dd/mm/aaaa"
+              autocomplete="off"
               required
             />
           </div>

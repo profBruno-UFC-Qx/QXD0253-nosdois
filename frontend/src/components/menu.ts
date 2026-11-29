@@ -1,13 +1,12 @@
 import { authService } from "../service/authService";
 import { ROTAS } from "../service/guarda";
 
-export type Pagina = "inicio" | "animais" | "producao" | "historico";
+export type Pagina = "inicio" | "animais" | "producao";
 
 const itens: { id: Pagina; rotulo: string; href: string }[] = [
   { id: "inicio", rotulo: "Início", href: ROTAS.painel },
   { id: "animais", rotulo: "Animais", href: ROTAS.animais },
   { id: "producao", rotulo: "Produção", href: ROTAS.producao },
-  { id: "historico", rotulo: "Histórico", href: ROTAS.historico },
 ];
 
 function montarModalSair(): HTMLDialogElement {
