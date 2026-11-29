@@ -1,10 +1,10 @@
-import axios from 'axios';
-import { api } from './api';
-import type { AuthResposta, Papel, Usuario } from '../types';
+import axios from "axios";
+import { api } from "./api";
+import type { AuthResposta, Papel, Usuario } from "../types";
 
-const CHAVE_TOKEN = 'token';
-const CHAVE_USUARIO = 'usuario';
-const CHAVE_PAPEL = 'papel';
+const CHAVE_TOKEN = "token";
+const CHAVE_USUARIO = "usuario";
+const CHAVE_PAPEL = "papel";
 
 interface StrapiErroDetalhe {
   path?: string[];
@@ -23,18 +23,20 @@ interface StrapiErroPayload {
 function normalizarPapel(usuario: Usuario | null): Papel | null {
   const bruto = usuario?.role?.type || usuario?.role?.name;
   if (!bruto) return null;
-  return bruto.trim().toLowerCase();
+  return bruto.trim().toLowerCase() === "vaqueiro" ? "vaqueiro" : "produtor";
 }
 
-async function sincronizarUsuarioComPapel(usuarioBase: Usuario): Promise<Usuario> {
+async function sincronizarUsuarioComPapel(
+  usuarioBase: Usuario,
+): Promise<Usuario> {
   let usuarioCompleto = usuarioBase;
 
   try {
-    const meResponse = await api.get<Usuario>('/users/me?populate=role');
+    const meResponse = await api.get<Usuario>("/users/me?populate=role");
     usuarioCompleto = meResponse.data;
   } catch (error) {
     console.warn(
-      'Não foi possível consultar /users/me?populate=role; mantendo dados básicos do usuário.',
+      "Não foi possível consultar /users/me?populate=role; mantendo dados básicos do usuário.",
       error,
     );
   }
@@ -63,7 +65,7 @@ function extrairMensagensStrapi(data: unknown): string[] {
   if (Array.isArray(detalhes)) {
     for (const item of detalhes) {
       if (item?.message) {
-        const prefixo = item.path?.length ? `${item.path.join('.')}: ` : '';
+        const prefixo = item.path?.length ? `${item.path.join(".")}: ` : "";
         mensagens.push(`${prefixo}${item.message}`);
       }
     }
@@ -77,85 +79,85 @@ function extrairMensagensStrapi(data: unknown): string[] {
  */
 export function obterMensagemErroAuth(
   error: unknown,
-  contexto: 'login' | 'cadastro',
+  contexto: "login" | "cadastro",
 ): string {
   if (!axios.isAxiosError(error)) {
-    return 'Ocorreu um erro inesperado. Tente novamente.';
+    return "Ocorreu um erro inesperado. Tente novamente.";
   }
 
   if (!error.response) {
-    return 'Não foi possível conectar ao servidor. Verifique se o backend está em execução.';
+    return "Não foi possível conectar ao servidor. Verifique se o backend está em execução.";
   }
 
   const { status, data } = error.response;
   const mensagens = extrairMensagensStrapi(data);
-  const mensagemPrincipal = mensagens[0] ?? '';
-  const textoCombinado = mensagens.join(' | ').toLowerCase();
+  const mensagemPrincipal = mensagens[0] ?? "";
+  const textoCombinado = mensagens.join(" | ").toLowerCase();
 
   if (status === 429) {
-    return 'Muitas tentativas em sequência. Aguarde alguns instantes e tente novamente.';
+    return "Muitas tentativas em sequência. Aguarde alguns instantes e tente novamente.";
   }
 
   if (status >= 500) {
-    return 'Erro interno no servidor. Tente novamente mais tarde.';
+    return "Erro interno no servidor. Tente novamente mais tarde.";
   }
 
-  if (contexto === 'login') {
-    if (textoCombinado.includes('invalid identifier or password')) {
-      return 'Usuário/e-mail ou senha inválidos.';
+  if (contexto === "login") {
+    if (textoCombinado.includes("invalid identifier or password")) {
+      return "Usuário/e-mail ou senha inválidos.";
     }
-    if (textoCombinado.includes('not confirmed')) {
-      return 'Sua conta ainda não foi confirmada. Verifique seu e-mail.';
+    if (textoCombinado.includes("not confirmed")) {
+      return "Sua conta ainda não foi confirmada. Verifique seu e-mail.";
     }
-    if (textoCombinado.includes('blocked')) {
-      return 'Sua conta está bloqueada. Entre em contato com o administrador.';
+    if (textoCombinado.includes("blocked")) {
+      return "Sua conta está bloqueada. Entre em contato com o administrador.";
     }
     if (status === 401 || status === 403) {
-      return 'Acesso não autorizado. Verifique suas credenciais.';
+      return "Acesso não autorizado. Verifique suas credenciais.";
     }
     return mensagemPrincipal
       ? `Não foi possível entrar: ${mensagemPrincipal}`
-      : 'Não foi possível entrar. Verifique os dados informados.';
+      : "Não foi possível entrar. Verifique os dados informados.";
   }
 
   if (
-    textoCombinado.includes('already taken') ||
-    textoCombinado.includes('already exists')
+    textoCombinado.includes("already taken") ||
+    textoCombinado.includes("already exists")
   ) {
-    return 'Este e-mail ou nome de usuário já está em uso.';
+    return "Este e-mail ou nome de usuário já está em uso.";
   }
 
   if (
-    textoCombinado.includes('valid email') ||
-    textoCombinado.includes('email must be a valid')
+    textoCombinado.includes("valid email") ||
+    textoCombinado.includes("email must be a valid")
   ) {
-    return 'Informe um endereço de e-mail válido.';
+    return "Informe um endereço de e-mail válido.";
   }
 
   if (
-    textoCombinado.includes('email') &&
-    (textoCombinado.includes('at least') || textoCombinado.includes('min'))
+    textoCombinado.includes("email") &&
+    (textoCombinado.includes("at least") || textoCombinado.includes("min"))
   ) {
-    return 'O e-mail deve ter pelo menos 6 caracteres.';
+    return "O e-mail deve ter pelo menos 6 caracteres.";
   }
 
   if (
-    textoCombinado.includes('username') &&
-    (textoCombinado.includes('at least') || textoCombinado.includes('min'))
+    textoCombinado.includes("username") &&
+    (textoCombinado.includes("at least") || textoCombinado.includes("min"))
   ) {
-    return 'O nome de usuário deve ter pelo menos 3 caracteres.';
+    return "O nome de usuário deve ter pelo menos 3 caracteres.";
   }
 
   if (
-    textoCombinado.includes('password') &&
-    (textoCombinado.includes('at least') || textoCombinado.includes('min'))
+    textoCombinado.includes("password") &&
+    (textoCombinado.includes("at least") || textoCombinado.includes("min"))
   ) {
-    return 'A senha deve conter no mínimo 6 caracteres.';
+    return "A senha deve conter no mínimo 6 caracteres.";
   }
 
   return mensagemPrincipal
     ? `Não foi possível concluir o cadastro: ${mensagemPrincipal}`
-    : 'Não foi possível concluir o cadastro. Verifique os dados informados.';
+    : "Não foi possível concluir o cadastro. Verifique os dados informados.";
 }
 
 export const authService = {
@@ -163,7 +165,7 @@ export const authService = {
    * Realiza login do usuário e sincroniza o papel via /users/me?populate=role.
    */
   async login(identifier: string, password: string): Promise<AuthResposta> {
-    const response = await api.post<AuthResposta>('/auth/local', {
+    const response = await api.post<AuthResposta>("/auth/local", {
       identifier,
       password,
     });
@@ -185,7 +187,7 @@ export const authService = {
     email: string,
     password: string,
   ): Promise<AuthResposta> {
-    const response = await api.post<AuthResposta>('/auth/local/register', {
+    const response = await api.post<AuthResposta>("/auth/local/register", {
       username,
       email,
       password,
@@ -238,4 +240,3 @@ export const authService = {
     return Boolean(localStorage.getItem(CHAVE_TOKEN));
   },
 };
-
