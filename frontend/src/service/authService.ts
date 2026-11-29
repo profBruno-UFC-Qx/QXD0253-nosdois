@@ -34,11 +34,11 @@ async function sincronizarUsuarioComPapel(
   let usuarioCompleto = usuarioBase;
 
   try {
-    const meResponse = await api.get<Usuario>("/users/me?populate=role");
+    const meResponse = await api.get<Usuario>("/users/me");
     usuarioCompleto = meResponse.data;
   } catch (error) {
     console.warn(
-      "Não foi possível consultar /users/me?populate=role; mantendo dados básicos do usuário.",
+      "Não foi possível consultar /users/me; mantendo dados básicos do usuário.",
       error,
     );
   }
@@ -123,6 +123,14 @@ export function obterMensagemErroAuth(
   }
 
   if (
+    textoCombinado.includes("nenhum produtor encontrado") ||
+    textoCombinado.includes("pertence a um vaqueiro") ||
+    textoCombinado.includes("produtor responsável")
+  ) {
+    return mensagemPrincipal;
+  }
+
+  if (
     textoCombinado.includes("already taken") ||
     textoCombinado.includes("already exists")
   ) {
@@ -164,7 +172,7 @@ export function obterMensagemErroAuth(
 
 export const authService = {
   /**
-   * Realiza login do usuário e sincroniza o papel via /users/me?populate=role.
+   * Realiza login do usuário e sincroniza papel e produtor via /users/me.
    */
   async login(identifier: string, password: string): Promise<AuthResposta> {
     const response = await api.post<AuthResposta>("/auth/local", {
@@ -182,18 +190,30 @@ export const authService = {
   },
 
   /**
-   * Realiza o cadastro de um novo usuário e sincroniza o papel via /users/me?populate=role.
+   * Realiza o cadastro de Produtor ou Vaqueiro e sincroniza papel/produtor via /users/me.
    */
   async cadastro(
     username: string,
     email: string,
     password: string,
+    tipoPerfil: "produtor" | "vaqueiro" = "produtor",
+    emailProdutor?: string,
   ): Promise<AuthResposta> {
-    const response = await api.post<AuthResposta>("/auth/local/register", {
+    const payload: Record<string, string> = {
       username,
       email,
       password,
-    });
+      tipoPerfil,
+    };
+
+    if (tipoPerfil === "vaqueiro" && emailProdutor) {
+      payload.emailProdutor = emailProdutor;
+    }
+
+    const response = await api.post<AuthResposta>(
+      "/auth/local/register",
+      payload,
+    );
 
     if (!response.data.jwt) {
       return response.data;
@@ -227,12 +247,29 @@ export const authService = {
   },
 
   /**
-   * Retorna o papel normalizado do usuário autenticado (ex.: 'produtor' ou 'vaqueiro').
+   * Retorna o papel normalizado do usuário autenticado ('produtor' ou 'vaqueiro').
    */
   obterPapel(): Papel | null {
     const papelSalvo = localStorage.getItem(CHAVE_PAPEL)?.trim().toLowerCase();
-    if (papelSalvo) return papelSalvo;
+    if (papelSalvo) return papelSalvo as Papel;
     return normalizarPapel(this.obterUsuario());
+  },
+
+  obterIdProdutorResponsavel(): number | null {
+    const usuario = this.obterUsuario() as
+      | (Usuario & {
+          produtor?: { id?: number } | number | null;
+        })
+      | null;
+
+    if (!usuario) return null;
+
+    if (this.obterPapel() === "vaqueiro") {
+      if (typeof usuario.produtor === "number") return usuario.produtor;
+      return usuario.produtor?.id ?? null;
+    }
+
+    return usuario.id ?? null;
   },
 
   /**
