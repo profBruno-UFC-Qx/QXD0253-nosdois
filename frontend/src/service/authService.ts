@@ -256,20 +256,18 @@ export const authService = {
   },
 
   obterIdProdutorResponsavel(): number | null {
-    const usuario = this.obterUsuario() as
-      | (Usuario & {
-          produtor?: { id?: number } | number | null;
-        })
-      | null;
-
+    const usuario = this.obterUsuario();
     if (!usuario) return null;
 
     if (this.obterPapel() === "vaqueiro") {
-      if (typeof usuario.produtor === "number") return usuario.produtor;
       return usuario.produtor?.id ?? null;
     }
 
     return usuario.id ?? null;
+  },
+
+  salvarUsuario(usuario: Usuario): void {
+    localStorage.setItem(CHAVE_USUARIO, JSON.stringify(usuario));
   },
 
   /**

@@ -1,13 +1,12 @@
 import { authService } from "../service/authService";
 import { ROTAS } from "../service/guarda";
 
-export type Pagina = "inicio" | "animais" | "producao" | "historico";
+export type Pagina = "inicio" | "animais" | "producao" | "perfil";
 
 const itens: { id: Pagina; rotulo: string; href: string }[] = [
   { id: "inicio", rotulo: "Início", href: ROTAS.painel },
   { id: "animais", rotulo: "Animais", href: ROTAS.animais },
   { id: "producao", rotulo: "Produção", href: ROTAS.producao },
-  { id: "historico", rotulo: "Histórico", href: ROTAS.historico },
 ];
 
 function montarModalSair(): HTMLDialogElement {
@@ -68,7 +67,20 @@ export function montarMenu(ativa: Pagina): void {
     <a class="menu-logo" href="${ROTAS.painel}">Fazenda Digital</a>
     <nav class="menu-links">${links}</nav>
     <div class="menu-rodape">
-      <span class="menu-usuario" id="menu-usuario"></span>
+      <a
+        class="menu-perfil${ativa === "perfil" ? " ativo" : ""}"
+        href="${ROTAS.perfil}"
+        aria-label="Acessar perfil do usuário"
+        title="Meu perfil"
+      >
+        <span class="menu-perfil-icone" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </span>
+        <span class="menu-usuario" id="menu-usuario"></span>
+      </a>
       <button type="button" class="btn btn-contorno menu-sair" id="menu-sair">Sair</button>
     </div>
   `;
