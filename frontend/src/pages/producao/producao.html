@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produção de Leite | Fazenda Digital</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+    <link rel="stylesheet" href="./producao.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="menu" id="menu"></aside>
+
+      <main class="conteudo">
+        <header class="conteudo-topo">
+          <div>
+            <h1>Produção de Leite</h1>
+            <p class="texto-suave">Registre e acompanhe a ordenha diária.</p>
+          </div>
+          <span class="selo-papel" id="papel"></span>
+        </header>
+
+        <section class="card">
+          <div class="cartao-topo">
+            <h2 id="form-titulo">Novo lançamento</h2>
+            <button
+              type="button"
+              class="btn btn-contorno"
+              id="btn-cancelar-edicao"
+              hidden
+            >
+              Cancelar edição
+            </button>
+          </div>
+
+          <p class="erro" id="erro" hidden></p>
+          <p class="sucesso" id="sucesso" hidden></p>
+
+          <form class="form-producao" id="form-producao">
+            <div class="campo">
+              <label for="animal">Animal</label>
+              <select id="animal" name="animal" required>
+                <option value="">Selecione um animal...</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="data">Data</label>
+              <input type="date" id="data" name="data" required />
+            </div>
+
+            <div class="campo">
+              <label for="litros">Quantidade (Litros)</label>
+              <input
+                type="number"
+                id="litros"
+                name="litros"
+                step="0.1"
+                min="0.1"
+                placeholder="Ex: 14.5"
+                required
+              />
+            </div>
+
+            <div class="campo campo-acao">
+              <button type="submit" class="btn" id="btn-salvar">
+                Salvar lançamento
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="cartao-topo">
+            <h2>Lançamentos recentes</h2>
+            <span class="texto-suave" id="resumo-lista"></span>
+          </div>
+
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Animal</th>
+                <th>Litros</th>
+                <th data-papel="produtor">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="lista-producao"></tbody>
+          </table>
+
+          <p class="texto-suave" id="vazio" hidden>
+            Nenhum lançamento registrado até o momento.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <dialog
+      class="modal"
+      id="modal-excluir"
+      aria-labelledby="modal-excluir-titulo"
+    >
+      <div class="modal-corpo">
+        <h2 id="modal-excluir-titulo">Excluir lançamento?</h2>
+        <p id="modal-excluir-texto">
+          Tem certeza que deseja remover este registro de produção?
+        </p>
+        <div class="modal-acoes">
+          <button
+            type="button"
+            class="btn btn-contorno"
+            id="modal-excluir-cancelar"
+          >
+            Cancelar
+          </button>
+          <button type="button" class="btn" id="modal-excluir-confirmar">
+            Excluir
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./producao.ts"></script>
+  </body>
+</html>
