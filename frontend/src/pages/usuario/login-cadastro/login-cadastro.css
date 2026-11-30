@@ -325,6 +325,18 @@ body {
   text-decoration: underline;
 }
 
+.confirmacao-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  background-color: var(--cor-clara, #e1f2e8);
+  color: var(--cor-primaria, #1e4d2b);
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;

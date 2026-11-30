@@ -5,6 +5,7 @@ export const ROTAS = {
   inicio: "/index.html",
   login: "/src/pages/usuario/login-cadastro/login.html",
   cadastro: "/src/pages/usuario/login-cadastro/cadastro.html",
+  recuperarSenha: "/src/pages/usuario/login-cadastro/recuperar-senha.html",
   painel: "/src/pages/inicio/inicio.html",
   animais: "/src/pages/animais/animais.html",
   producao: "/src/pages/producao/producao.html",

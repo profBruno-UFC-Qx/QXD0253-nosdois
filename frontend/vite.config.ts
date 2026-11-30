@@ -18,6 +18,12 @@ export default defineConfig({
             import.meta.url,
           ),
         ),
+        recuperarSenha: fileURLToPath(
+          new URL(
+            "./src/pages/usuario/login-cadastro/recuperar-senha.html",
+            import.meta.url,
+          ),
+        ),
         inicio: fileURLToPath(
           new URL("./src/pages/inicio/inicio.html", import.meta.url),
         ),
