@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perfil | Fazenda Digital</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+    <link rel="stylesheet" href="./perfil.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="menu" id="menu"></aside>
+
+      <main class="conteudo">
+        <header class="conteudo-topo">
+          <div>
+            <h1>Meu Perfil</h1>
+            <p class="texto-suave">Dados da sua conta e vínculo na fazenda.</p>
+          </div>
+          <span class="selo-papel" id="papel"></span>
+        </header>
+
+        <p class="erro" id="erro" hidden></p>
+
+        <section class="card">
+          <h2 class="perfil-titulo">Dados da conta</h2>
+          <dl class="perfil-grade">
+            <div class="perfil-campo">
+              <dt>Nome de usuário</dt>
+              <dd id="dado-usuario">-</dd>
+            </div>
+            <div class="perfil-campo">
+              <dt>E-mail</dt>
+              <dd id="dado-email">-</dd>
+            </div>
+            <div class="perfil-campo">
+              <dt>Tipo de perfil</dt>
+              <dd id="dado-tipo">-</dd>
+            </div>
+            <div class="perfil-campo">
+              <dt>Situação da conta</dt>
+              <dd id="dado-situacao">-</dd>
+            </div>
+            <div class="perfil-campo">
+              <dt>Cadastro em</dt>
+              <dd id="dado-cadastro">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="card" id="cartao-produtor" hidden>
+          <h2 class="perfil-titulo">Produtor responsável</h2>
+          <dl class="perfil-grade">
+            <div class="perfil-campo">
+              <dt>Nome</dt>
+              <dd id="produtor-nome">-</dd>
+            </div>
+            <div class="perfil-campo">
+              <dt>E-mail</dt>
+              <dd id="produtor-email">-</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./perfil.ts"></script>
+  </body>
+</html>

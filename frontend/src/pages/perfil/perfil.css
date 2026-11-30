@@ -1,0 +1,26 @@
+.conteudo .card + .card {
+  margin-top: 1.5rem;
+}
+
+.perfil-titulo {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  color: var(--cor-primaria-escura);
+}
+
+.perfil-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.perfil-campo dt {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.perfil-campo dd {
+  font-weight: bold;
+  color: var(--cor-texto);
+  word-break: break-word;
+}
