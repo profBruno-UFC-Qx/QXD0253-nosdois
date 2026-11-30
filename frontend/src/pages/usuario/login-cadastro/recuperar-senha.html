@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar Senha - Fazenda Digital</title>
+    <link rel="stylesheet" href="../../../styles/global.css" />
+    <link rel="stylesheet" href="./login-cadastro.css" />
+  </head>
+
+  <body>
+    <div class="auth-layout">
+      <aside class="auth-brand-panel">
+        <div class="brand-header">
+          <a href="../../../index.html" class="brand-logo">
+            <div class="logo-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 17c3-3 7-3 10 0 3-3 7-3 8 0" stroke="#ffffff" stroke-linecap="round" />
+                <path d="M3 13c3-3 7-3 10 0 3-3 7-3 8 0" stroke="#e1f2e8" stroke-linecap="round" />
+                <path d="M7 8a4 4 0 0 1 8 0" stroke="#c3e5d2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="brand-titles">
+              <h1 class="brand-name">Fazenda Digital</h1>
+              <p class="brand-tagline">Gestão simples para o seu rebanho</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="brand-content">
+          <h2 class="brand-headline">Recupere o acesso à sua fazenda</h2>
+          <p class="brand-description">
+            Informe o e-mail cadastrado na sua conta e enviaremos as instruções para redefinir sua senha.
+          </p>
+        </div>
+
+        <footer class="brand-footer">
+          <p>© 2026 Fazenda Digital • Pecuária Leiteira Inteligente</p>
+        </footer>
+      </aside>
+
+      <main class="auth-form-panel">
+        <div class="auth-card">
+
+          <!-- Estado: formulário -->
+          <div id="estado-formulario">
+            <div class="form-header">
+              <h2>Esqueceu a senha?</h2>
+              <p>Digite o e-mail da sua conta e enviaremos o link de recuperação.</p>
+            </div>
+
+            <div id="alerta-feedback" class="alert-box hidden" role="alert"></div>
+
+            <form id="form-recuperar" class="auth-form" novalidate>
+              <div class="form-group">
+                <label for="campo-email">E-mail</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <input
+                    type="email"
+                    id="campo-email"
+                    name="email"
+                    placeholder="Ex: joao@fazenda.com"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" id="btn-submit" class="btn-primary">
+                <span id="texto-btn">Enviar link de recuperação</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+
+            <div class="form-footer">
+              <p>
+                Lembrou a senha?
+                <a href="./login.html" class="link-destaque">Voltar ao login</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Estado: confirmação -->
+          <div id="estado-confirmacao" hidden>
+            <div class="confirmacao-icone" aria-hidden="true">
+              <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <div class="form-header">
+              <h2>Verifique seu e-mail</h2>
+              <p>
+                Se existe uma conta cadastrada com o e-mail
+                <strong id="email-enviado"></strong>,
+                você receberá as instruções de recuperação em breve.
+              </p>
+            </div>
+            <div class="form-footer">
+              <p>
+                <a href="./login.html" class="link-destaque">Voltar ao login</a>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./recuperar-senha.ts"></script>
+  </body>
+</html>
