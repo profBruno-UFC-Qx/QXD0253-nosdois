@@ -340,9 +340,7 @@ async function salvarAnimal(evento: SubmitEvent): Promise<void> {
   const categoria = pegar<HTMLSelectElement>("animal-categoria").value as
     | CategoriaAnimal
     | "";
-  const sexo = pegar<HTMLSelectElement>("animal-sexo").value as
-    | SexoAnimal
-    | "";
+  const sexo = pegar<HTMLSelectElement>("animal-sexo").value as SexoAnimal | "";
   const dataNascimento = pegar<HTMLInputElement>("animal-nascimento").value;
 
   if (!nome || !categoria || !sexo || !dataNascimento) {
