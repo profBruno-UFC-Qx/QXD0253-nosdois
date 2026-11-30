@@ -8,6 +8,7 @@ export const ROTAS = {
   painel: "/src/pages/inicio/inicio.html",
   animais: "/src/pages/animais/animais.html",
   producao: "/src/pages/producao/producao.html",
+  perfil: "/src/pages/perfil/perfil.html",
 } as const;
 
 export function obterPapel(): Papel | null {

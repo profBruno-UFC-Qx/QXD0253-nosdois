@@ -55,6 +55,8 @@ export interface Usuario {
   confirmed?: boolean;
   blocked?: boolean;
   role?: PapelUsuario | null;
+  createdAt?: string;
+  produtor?: ProdutorVinculado | null;
 }
 
 export interface AuthResposta {
@@ -72,4 +74,11 @@ export interface RespostaLista<T> {
       total: number;
     };
   };
+}
+
+export interface ProdutorVinculado {
+  id: number;
+  documentId?: string;
+  username: string;
+  email: string;
 }

@@ -47,45 +47,6 @@ function formatarData(iso: string | null): string {
   return `${dia}/${mes}/${ano}`;
 }
 
-function aplicarMascaraDataBR(valor: string): string {
-  const digitos = valor.replace(/\D/g, "").slice(0, 8);
-  if (digitos.length <= 2) return digitos;
-  if (digitos.length <= 4) {
-    return `${digitos.slice(0, 2)}/${digitos.slice(2)}`;
-  }
-  return `${digitos.slice(0, 2)}/${digitos.slice(2, 4)}/${digitos.slice(4)}`;
-}
-
-function converterDataBRParaISO(dataBR: string): string | null {
-  const correspondencia = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dataBR.trim());
-  if (!correspondencia) return null;
-
-  const dia = Number(correspondencia[1]);
-  const mes = Number(correspondencia[2]);
-  const ano = Number(correspondencia[3]);
-
-  if (ano < 1900 || mes < 1 || mes > 12 || dia < 1 || dia > 31) {
-    return null;
-  }
-
-  const data = new Date(ano, mes - 1, dia);
-  if (
-    data.getFullYear() !== ano ||
-    data.getMonth() !== mes - 1 ||
-    data.getDate() !== dia
-  ) {
-    return null;
-  }
-
-  const agora = new Date();
-  const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
-  if (data > hoje) {
-    return null;
-  }
-
-  return `${String(ano).padStart(4, "0")}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
-}
-
 function mostrarMensagem(tipo: "erro" | "sucesso", texto: string): void {
   const erro = pegar("erro");
   const sucesso = pegar("sucesso");
@@ -362,9 +323,8 @@ function abrirModalEdicao(animal: Animal): void {
   pegar<HTMLInputElement>("animal-brinco").value = animal.brinco ?? "";
   pegar<HTMLSelectElement>("animal-categoria").value = animal.categoria ?? "";
   pegar<HTMLSelectElement>("animal-sexo").value = animal.sexo ?? "";
-  pegar<HTMLInputElement>("animal-nascimento").value = animal.dataNascimento
-    ? formatarData(animal.dataNascimento)
-    : "";
+  pegar<HTMLInputElement>("animal-nascimento").value =
+    animal.dataNascimento ?? "";
 
   pegar<HTMLDialogElement>("modal-animal").showModal();
   pegar<HTMLInputElement>("animal-nome").focus();
@@ -380,26 +340,14 @@ async function salvarAnimal(evento: SubmitEvent): Promise<void> {
   const categoria = pegar<HTMLSelectElement>("animal-categoria").value as
     | CategoriaAnimal
     | "";
-  const sexo = pegar<HTMLSelectElement>("animal-sexo").value as
-    | SexoAnimal
-    | "";
-  const dataNascimentoBR = pegar<HTMLInputElement>("animal-nascimento").value.trim();
+  const sexo = pegar<HTMLSelectElement>("animal-sexo").value as SexoAnimal | "";
+  const dataNascimento = pegar<HTMLInputElement>("animal-nascimento").value;
 
-  if (!nome || !categoria || !sexo || !dataNascimentoBR) {
+  if (!nome || !categoria || !sexo || !dataNascimento) {
     mostrarErroModal(
       "erro-modal-animal",
       "Preencha todos os campos obrigatórios (*).",
     );
-    return;
-  }
-
-  const dataNascimento = converterDataBRParaISO(dataNascimentoBR);
-  if (!dataNascimento) {
-    mostrarErroModal(
-      "erro-modal-animal",
-      "Informe uma data de nascimento válida no formato dd/mm/aaaa.",
-    );
-    pegar<HTMLInputElement>("animal-nascimento").focus();
     return;
   }
 
@@ -527,11 +475,6 @@ function iniciar(): void {
 
   pegar<HTMLInputElement>("busca").addEventListener("input", renderizarLista);
   pegar("btn-novo-animal").addEventListener("click", abrirModalCadastro);
-
-  const campoNascimento = pegar<HTMLInputElement>("animal-nascimento");
-  campoNascimento.addEventListener("input", () => {
-    campoNascimento.value = aplicarMascaraDataBR(campoNascimento.value);
-  });
 
   pegar<HTMLFormElement>("form-animal").addEventListener(
     "submit",

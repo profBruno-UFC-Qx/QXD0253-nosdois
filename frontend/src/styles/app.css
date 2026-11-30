@@ -51,9 +51,36 @@
   gap: 0.75rem;
 }
 
+.menu-perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--raio);
+  color: #a7f3d0;
+  text-decoration: none;
+}
+
+.menu-perfil:hover {
+  background: #043827;
+  color: #ffffff;
+}
+
+.menu-perfil.ativo {
+  background: #043827;
+  color: #ffffff;
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
+.menu-perfil-icone {
+  display: flex;
+  flex-shrink: 0;
+}
+
 .menu-usuario {
   font-size: 0.9rem;
-  color: #7da593;
+  font-weight: bold;
+  color: inherit;
   word-break: break-word;
 }
 
